@@ -834,13 +834,13 @@ html.ios-page.ov-open,html.ios-page.menu-open{overflow:hidden}
 #about #follow .call-line{display:inline-block;margin-bottom:6px}
 #top .verse{margin-top:6px}
 </style><style>
-#top .scroll-hint.s4{opacity:1!important;animation:cueAppear .4s ease .45s backwards!important}
-@keyframes cueAppear{from{filter:opacity(0)}to{filter:opacity(1)}}
-#top .scroll-hint span,#about #down span,.next-screen span{width:28px;height:28px;line-height:1}
-:is(.scroll-hint,#down,.next-screen) svg{display:block;pointer-events:none}
+#top .scroll-hint.s4{animation:enterSoft 2s ease-in-out 5.55s both!important}
+#galleryGrid{position:relative;display:block;overflow:visible}
+#galleryGrid button.gi{position:absolute;overflow:visible;background:transparent;opacity:1!important;transform:none!important;border-radius:0}
+#galleryGrid .gi img{object-fit:contain;object-position:center}
 #top .scroll-hint,#about #down{bottom:max(28px,env(safe-area-inset-bottom,0px))}
-@media(prefers-reduced-motion:reduce){#top .scroll-hint.s4{animation:none!important}}
-</style><style>#schedule #calendar .week>span.empty{visibility:hidden;min-height:0;height:0;padding:0}#schedule .intake p b{letter-spacing:-.055em;white-space:normal;word-break:keep-all}</style></head>
+@media(prefers-reduced-motion:reduce){#top .scroll-hint.s4{animation:none!important;opacity:1!important}}
+</style><style>#schedule #calendar .week>span.empty{visibility:hidden;min-height:0;height:0;padding:0}#schedule .intake p b{letter-spacing:-.055em;white-space:normal;word-break:keep-all}</style><style>#schedule #calendar .week span em[aria-current="date"]{color:#c32932!important;font-weight:800}</style></head>
 <body>
 
 <header id="hdr" class="late">
@@ -866,7 +866,7 @@ html.ios-page.ov-open,html.ios-page.menu-open{overflow:hidden}
   </div>
   <small class="church s3">사랑의교회 청년 1국</small>
   <span class="cue s3" aria-hidden="true"></span>
-  <a href="#about" class="scroll-hint s4" aria-label="훈련 소개로 이동"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a>
+  <a href="#about" class="scroll-hint s4" aria-label="훈련 소개로 이동"><span aria-hidden="true">↓</span></a>
 </section>
 
 <section id="about" aria-label="훈련 소개 스토리"><section id="intro" class="frame night">
@@ -893,26 +893,26 @@ html.ios-page.ov-open,html.ios-page.menu-open{overflow:hidden}
 
 <div id="meter"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <button class="hit prev" aria-label="이전 장"></button><button class="hit" aria-label="다음 장"></button>
-<a href="#gallery" id="down" hidden aria-label="커뮤니티 앨범으로 내려가기"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a></section>
+<a href="#gallery" id="down" hidden aria-label="커뮤니티 앨범으로 내려가기"><span aria-hidden="true">↓</span></a></section>
 <div hidden id="voiceList"></div>
 
 <section id="gallery" class="fx light" aria-label="제자훈련 활동 사진">
   <div class="wrap">
     <div class="lhead f f1"><svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"></svg><p class="cap">Community Album</p><h2>커뮤니티 앨범</h2></div>
     <div class="gallery" id="galleryGrid"></div>
-    <a class="gmore" href="#photos">앨범 전체 보기 <span aria-hidden="true">›</span></a><a href="#recruit" class="next-screen" aria-label="모집 안내 보기"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a>
+    <a class="gmore" href="#photos">앨범 전체 보기 <span aria-hidden="true">›</span></a><a href="#recruit" class="next-screen" aria-label="모집 안내 보기"><span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
 <section id="recruit">
   <div class="wrap">
-    <div class="before reveal"><p class="cap">Recruitment</p><h2>지원 전 확인해 주세요</h2><dl class="facts" id="facts"></dl><a href="#qualify">지원 자격 자세히 보기 <span aria-hidden="true">›</span></a></div></div><a href="#schedule" class="next-screen" aria-label="모집 일정 보기"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a></section><section id="schedule"><div class="wrap"><div class="rhead">
+    <div class="before reveal"><p class="cap">Recruitment</p><h2>지원 전 확인해 주세요</h2><dl class="facts" id="facts"></dl><a href="#qualify">지원 자격 자세히 보기 <span aria-hidden="true">›</span></a></div></div><a href="#schedule" class="next-screen" aria-label="모집 일정 보기"><span aria-hidden="true">↓</span></a></section><section id="schedule"><div class="wrap"><div class="rhead">
       <div><p class="cap lbl">Schedule</p><h2>모집 일정</h2></div>
     </div>
     <div id="calendar" class="reveal"></div><ol class="sched reveal" id="rail"></ol>
     
   </div>
-<a href="#apply" class="next-screen" aria-label="지원 절차 보기"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a></section>
+<a href="#apply" class="next-screen" aria-label="지원 절차 보기"><span aria-hidden="true">↓</span></a></section>
 
 <section id="apply">
   <div class="reveal">
@@ -1184,6 +1184,32 @@ const FEAT=CONFIG.featured.map(k=>`https://dkssudghdh1234.github.io/callingu-202
 const LISTS={feat:FEAT,all:PHOTOS};
 const tile=(src,n,list)=>{const d=DIM[src.split('/').pop().replace('.jpg','')]||[4,3];return `<button type="button" class="gi" data-n="${n}" data-list="${list}" aria-label="사진 ${n+1}"><img src="${esc(src)}" width="${d[0]}" height="${d[1]}" alt="제자훈련 사진 ${n+1}" loading="lazy" decoding="async" draggable="false"></button>`};
 $('galleryGrid').innerHTML=FEAT.map((src,n)=>tile(src,n,'feat')).join('');
+(()=>{
+ const grid=$('galleryGrid'),tiles=[...grid.children];
+ const ratios=tiles.map(t=>{const im=t.querySelector('img');return +im.getAttribute('height')/+im.getAttribute('width')});
+ function arrange(){
+  const w=grid.clientWidth,h=grid.clientHeight,g=w<600?9:12;
+  if(!w||!h)return;
+  let best;
+  for(let count=2;count<=5;count++){
+   const cols=Array.from({length:count},()=>({sum:0,ids:[]}));
+   ratios.forEach((r,i)=>{const c=cols.reduce((a,b)=>a.sum<=b.sum?a:b);c.ids.push(i);c.sum+=r});
+   const factor=cols.reduce((v,c)=>v+1/c.sum,0);
+   const full=(w-g*(count-1)+cols.reduce((v,c)=>v+g*(c.ids.length-1)/c.sum,0))/factor;
+   const height=Math.min(h,full),width=w-(full-height)*factor;
+   const score=width*height;
+   if(!best||score>best.score)best={cols,height,width,score};
+  }
+  let x=(w-best.width)/2;
+  for(const c of best.cols){
+   const cw=(best.height-g*(c.ids.length-1))/c.sum;
+   let y=(h-best.height)/2;
+   c.ids.forEach(i=>{const ch=cw*ratios[i];Object.assign(tiles[i].style,{left:x+'px',top:y+'px',width:cw+'px',height:ch+'px'});y+=ch+g});
+   x+=cw+g;
+  }
+ }
+ arrange();new ResizeObserver(arrange).observe(grid);
+})();
 // 따로 열리는 화면 3개: 전체 사진(#photos)·지원 자격(#qualify)·지원 방법 및 제출 서류(#documents)
 // 주소(#이름)로 열리고 뒤로 가기 · 링크 공유 가능, 「돌아가기」는 연 자리(갤러리 · 지원)로
 // 전체 메뉴 화면 열고 닫기
@@ -1495,6 +1521,8 @@ function month(i){
  html+='<span class="'+cls+'"><em>'+n+'</em><i class="range"></i>'+(tag?'<strong>'+tag+'</strong>':'')+'</span>'
  }
  cal.querySelector('.week').innerHTML=html;
+ const [m,d]=todayKey.split('-').map(Number);
+ if(m===i)cal.querySelectorAll('.week em')[d-1]?.setAttribute('aria-current','date');
  const summary=cal.querySelector('.summary');
  summary.innerHTML=i===0?'<section class="intake"><p><b>'+lists[0][0][0]+'</b><span>'+lists[0][0][1]+'</span></p><dl>'+lists[0].slice(1).map(([label,body])=>'<div><dt>'+label+'</dt><dd>'+body+'</dd></div>').join('')+'</dl></section>':lists[i].map(([d,t])=>'<p><b>'+d+'</b><span>'+t+'</span></p>').join('')
 }
@@ -1502,7 +1530,20 @@ btns.forEach((b,i)=>b.onclick=()=>{
  month(i);
  const section=document.getElementById('schedule'),main=section.closest('main');
  if(section.getBoundingClientRect().top>10)(typeof SC==='undefined'?main:SC).scrollTo({top:section.offsetTop,behavior:'instant'});
-});month(1)
+});
+let todayKey='';
+function markToday(){
+ const now=new Date(Date.now()+9*3600000),m=(now.getUTCFullYear()-2026)*12+now.getUTCMonth()-11;
+ const d=now.getUTCDate(),key=m+'-'+d;
+ const first=!todayKey;
+ if(!first&&key===todayKey)return;
+ todayKey=key;
+ const old=cal.querySelector('[aria-current="date"]');
+ const follow=first||!!old;
+ if(follow&&m>=0&&m<=2)month(m);
+ else month(first?1:btns.findIndex(b=>b.getAttribute('aria-pressed')==='true'));
+}
+markToday();setInterval(markToday,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)markToday()});
 })();
 
 </script>
