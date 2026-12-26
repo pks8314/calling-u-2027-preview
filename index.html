@@ -675,7 +675,7 @@ body:has(#about.reading) #dock{visibility:hidden}
 button,.btn,#dock,#nav a,.pnav a,#menuOv a{border-radius:0!important}
 #top .acts a.btn.btn-ghost:first-child{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 #recruit .before a{white-space:nowrap}
-@media(max-width:365px){#schedule .week .key strong{white-space:normal}#schedule .week>span[class].key{height:53px}}
+@media(max-width:365px){#schedule .week .key strong{white-space:normal}#schedule .week>span[class]{height:53px}}
 </style><style>#about .frame:is(#promise,#follow) blockquote.scripture,#about .frame blockquote.scripture cite,#about .frame .neon,#about #follow h2{color:#fff;opacity:1}
 #hdr .menu-btn,.pbar .menu-btn{position:absolute;right:14px;top:calc((var(--hdr) - 44px)/2);width:44px;height:44px;padding:0 9px;gap:6px;align-items:center;justify-content:center;flex-shrink:0}
 html.menu-open .menu-btn span:first-child{transform:translateY(7px) rotate(45deg)}
@@ -805,10 +805,6 @@ html.ios-page{overflow-y:auto;overscroll-behavior-y:auto}
 html.ios-page main{position:static;overflow:visible;scroll-snap-type:none!important;touch-action:none}
 html.ios-page.ov-open,html.ios-page.menu-open{overflow:hidden}
 </style><style>
-#schedule .intake{border-top:1px solid var(--line);padding:12px 0 0}
-#schedule .period{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px}
-#schedule .period h3{font-size:16px;font-weight:600;color:var(--ink)}
-#schedule .period time{font-size:14px;color:var(--deep);font-weight:600}
 #schedule .intake dl{margin:10px 0 0 5px;border-left:2px solid #b89571;padding-left:14px;display:grid;gap:9px}
 #schedule .intake dl div{display:grid;grid-template-columns:5.3em 1fr;gap:8px;font-size:14px;line-height:1.55}
 #schedule .intake dt{font-weight:600;color:#715238}
@@ -837,7 +833,14 @@ html.ios-page.ov-open,html.ios-page.menu-open{overflow:hidden}
 #about #follow .call-line{font:400 clamp(23px,2.65vw,34px)/1.48 var(--verse);letter-spacing:.045em}
 #about #follow .call-line{display:inline-block;margin-bottom:6px}
 #top .verse{margin-top:6px}
-</style></head>
+</style><style>
+#top .scroll-hint.s4{opacity:1!important;animation:cueAppear .4s ease .45s backwards!important}
+@keyframes cueAppear{from{filter:opacity(0)}to{filter:opacity(1)}}
+#top .scroll-hint span,#about #down span,.next-screen span{width:28px;height:28px;line-height:1}
+:is(.scroll-hint,#down,.next-screen) svg{display:block;pointer-events:none}
+#top .scroll-hint,#about #down{bottom:max(28px,env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){#top .scroll-hint.s4{animation:none!important}}
+</style><style>#schedule #calendar .week>span.empty{visibility:hidden;min-height:0;height:0;padding:0}</style></head>
 <body>
 
 <header id="hdr" class="late">
@@ -863,7 +866,7 @@ html.ios-page.ov-open,html.ios-page.menu-open{overflow:hidden}
   </div>
   <small class="church s3">사랑의교회 청년 1국</small>
   <span class="cue s3" aria-hidden="true"></span>
-  <a href="#about" class="scroll-hint s4" aria-label="훈련 소개로 이동"><span>↓</span></a>
+  <a href="#about" class="scroll-hint s4" aria-label="훈련 소개로 이동"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a>
 </section>
 
 <section id="about" aria-label="훈련 소개 스토리"><section id="intro" class="frame night">
@@ -890,26 +893,26 @@ html.ios-page.ov-open,html.ios-page.menu-open{overflow:hidden}
 
 <div id="meter"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <button class="hit prev" aria-label="이전 장"></button><button class="hit" aria-label="다음 장"></button>
-<a href="#gallery" id="down" hidden aria-label="커뮤니티 앨범으로 내려가기"><span>↓</span></a></section>
+<a href="#gallery" id="down" hidden aria-label="커뮤니티 앨범으로 내려가기"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a></section>
 <div hidden id="voiceList"></div>
 
 <section id="gallery" class="fx light" aria-label="제자훈련 활동 사진">
   <div class="wrap">
     <div class="lhead f f1"><svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"></svg><p class="cap">Community Album</p><h2>커뮤니티 앨범</h2></div>
     <div class="gallery" id="galleryGrid"></div>
-    <a class="gmore" href="#photos">앨범 전체 보기 <span aria-hidden="true">›</span></a><a href="#recruit" class="next-screen" aria-label="모집 안내 보기"><span>↓</span></a>
+    <a class="gmore" href="#photos">앨범 전체 보기 <span aria-hidden="true">›</span></a><a href="#recruit" class="next-screen" aria-label="모집 안내 보기"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a>
   </div>
 </section>
 
 <section id="recruit">
   <div class="wrap">
-    <div class="before reveal"><p class="cap">Recruitment</p><h2>지원 전 확인해 주세요</h2><dl class="facts" id="facts"></dl><a href="#qualify">지원 자격 자세히 보기 <span aria-hidden="true">›</span></a></div></div><a href="#schedule" class="next-screen" aria-label="모집 일정 보기"><span>↓</span></a></section><section id="schedule"><div class="wrap"><div class="rhead">
+    <div class="before reveal"><p class="cap">Recruitment</p><h2>지원 전 확인해 주세요</h2><dl class="facts" id="facts"></dl><a href="#qualify">지원 자격 자세히 보기 <span aria-hidden="true">›</span></a></div></div><a href="#schedule" class="next-screen" aria-label="모집 일정 보기"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a></section><section id="schedule"><div class="wrap"><div class="rhead">
       <div><p class="cap lbl">Schedule</p><h2>모집 일정</h2></div>
     </div>
     <div id="calendar" class="reveal"></div><ol class="sched reveal" id="rail"></ol>
     
   </div>
-<a href="#apply" class="next-screen" aria-label="지원 절차 보기"><span>↓</span></a></section>
+<a href="#apply" class="next-screen" aria-label="지원 절차 보기"><span aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v21m-8-8 8 8 8-8"/></svg></span></a></section>
 
 <section id="apply">
   <div class="reveal">
@@ -1097,10 +1100,12 @@ document.querySelectorAll('svg.star').forEach(s=>s.innerHTML=`<polygon points="$
 const TP=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&!/Windows/i.test(navigator.userAgent));   // 터치 되는 윈도우 PC는 PC 방식 그대로
 let VH=innerHeight,VW=innerWidth;
 const fixVH=()=>{if(!TP){VH=innerHeight;return}
-  if(innerWidth!==VW||innerHeight>VH||innerHeight<VH*.7){VW=innerWidth;VH=innerHeight}
+  const vv=window.visualViewport;
+  const visible=vv&&vv.scale===1&&vv.height>0?Math.min(innerHeight,Math.round(vv.height)):innerHeight;
+  if(innerWidth!==VW||(/KAKAOTALK/i.test(navigator.userAgent)?(visible<VH||visible>VH*1.3):(visible>VH||visible<VH*.7))){VW=innerWidth;VH=visible}
   document.documentElement.style.setProperty('--vh1',VH/100+'px')};
 if(TP)document.documentElement.classList.add('tp');
-fixVH();addEventListener('resize',fixVH);
+fixVH();addEventListener('resize',fixVH);window.visualViewport?.addEventListener('resize',fixVH);
 let anim=null;   // 터치 넘김 진행 중 표시
 const hdr=$('hdr'),hero=$('top');
 const secAt=y=>{const el=document.elementsFromPoint(innerWidth/2,y).find(e=>!hdr.contains(e));return el&&el.closest('main>section,footer')};
@@ -1484,14 +1489,14 @@ const lists=[
 function month(i){
  btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
  cal.querySelector('.index').innerHTML=(i!==2?'<span><i></i>서류 접수</span>':'')+(i===1?'<span><i class="blue"></i>인터뷰</span>':'')+'<span><i class="dot"></i>주요 일정</span>';
- let html=[...'일월화수목금토'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(new Date(2026,11+i,1).getDay());
+ let html=[...'일월화수목금토'].map(x=>'<small>'+x+'</small>').join('')+'<span class="empty" aria-hidden="true"></span>'.repeat(new Date(2026,11+i,1).getDay());
  for(let n=1;n<=new Date(2026,12+i,0).getDate();n++){
  const tag=labels[i][n],cls=(i===0&&n>=27||i===1&&n<=16?'reg':i===1&&n<=29?'int':'')+(tag?' key':'')+(i===1&&n===29?' long':'')+(i===2&&tag?' single':i===0&&n===27||i===1&&(n===1||n===17)?' start':i===0&&n===31||i===1&&(n===16||n===29)?' end':'');
  html+='<span class="'+cls+'"><em>'+n+'</em><i class="range"></i>'+(tag?'<strong>'+tag+'</strong>':'')+'</span>'
  }
  cal.querySelector('.week').innerHTML=html;
  const summary=cal.querySelector('.summary');
- summary.innerHTML=i===0?'<section class="intake"><div class="period"><h3>'+lists[0][0][1]+'</h3><time>'+lists[0][0][0]+'</time></div><dl>'+lists[0].slice(1).map(([label,body])=>'<div><dt>'+label+'</dt><dd>'+body+'</dd></div>').join('')+'</dl></section>':lists[i].map(([d,t])=>'<p><b>'+d+'</b><span>'+t+'</span></p>').join('')
+ summary.innerHTML=i===0?'<section class="intake"><p><b>'+lists[0][0][0]+'</b><span>'+lists[0][0][1]+'</span></p><dl>'+lists[0].slice(1).map(([label,body])=>'<div><dt>'+label+'</dt><dd>'+body+'</dd></div>').join('')+'</dl></section>':lists[i].map(([d,t])=>'<p><b>'+d+'</b><span>'+t+'</span></p>').join('')
 }
 btns.forEach((b,i)=>b.onclick=()=>{
  month(i);
