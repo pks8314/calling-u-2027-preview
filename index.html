@@ -840,7 +840,7 @@ html.ios-page.ov-open,html.ios-page.menu-open{overflow:hidden}
 :is(.scroll-hint,#down,.next-screen) svg{display:block;pointer-events:none}
 #top .scroll-hint,#about #down{bottom:max(28px,env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){#top .scroll-hint.s4{animation:none!important}}
-</style><style>#schedule #calendar .week>span.empty{visibility:hidden;min-height:0;height:0;padding:0}</style></head>
+</style><style>#schedule #calendar .week>span.empty{visibility:hidden;min-height:0;height:0;padding:0}#schedule .intake p b{letter-spacing:-.055em;white-space:normal;word-break:keep-all}</style></head>
 <body>
 
 <header id="hdr" class="late">
@@ -1480,7 +1480,7 @@ cal.innerHTML='<div class="months">'+['2026. 12','2027. 01','2027. 02'].map(x=>'
 const btns=[...cal.querySelectorAll('button')];
 const labels=[{27:'접수 시작'},{16:'접수 마감',17:'선발 시험',24:'과제 제출',29:'인터뷰 종료'},{2:'발표',27:'OT'}];
 const lists=[
-[['12.27(일) – 1.16(토) 23:59','서류 접수'],
+[['12.27(일)–1.16(토) 23:59','서류 접수'],
 ['지원서 작성','현 GBS 리더에게 양식을 받아 작성'],
 ['본인 제출','지원서와 학교 수료증 사본 또는 단기선교 확인증을 이메일로 제출'],
 ['추천서 요청','현 GBS 리더와 전 GBS 리더에게 각 1부씩 요청<br>각 리더가 직접 이메일로 제출']],
